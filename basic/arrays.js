@@ -1,3 +1,4 @@
+    import inventors2 from "./data/inventors.js";
 let numbers = [1, 2, 3, 4, 5];
 
 // arrays de objetos es la estructura basica para backends
@@ -48,3 +49,15 @@ inventors
         }
     )
     .forEach(inventor => console.log(inventor.fullname));
+
+
+    let kepler = inventors2.find(inventor => inventor.last==="Kepler");
+    let todosPostMilQui = inventors2.every(inventor => inventor.year > 1500);
+    let inventoresPorAnio = [...inventors2].sort((a, b) => a.year - b.year);
+    let sumaAniosInventores = inventors2.reduce((acumulador, inventor)=> acumulador + inventor.year,0);
+
+   console.log(kepler ?? "no kepler here");
+    console.log(todosPostMilQui);
+    console.log(inventoresPorAnio);
+    console.log(sumaAniosInventores);
+

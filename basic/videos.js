@@ -26,4 +26,32 @@ const str = `<ul>
 // Tip: Puedo utilizar split para separar el string en partes, y luego map para transformar cada parte en un objeto 
 // Tip2: Usar el map para transformar cada elemento del array en un objeto
 
-console.log(str.split("\n"));
+//console.log(str.split("\n"));
+let strVideos = str.split("\n");
+
+let videos = strVideos
+.filter(vid=> vid.includes("data-time"))
+.map(vid => {
+let time = vid.split('data-time="')[1].split('"')[0];
+let type = vid.split(">")[1].split("<")[0];
+
+  return ({
+    time,type
+
+  })
+})
+console.log(videos);
+
+let total = videos.map(video=> {
+  let minutos = Number(video.time.split(":")[0]);
+  let segundos = Number(video.time.split(":")[1]);
+  //  let [minutos, segundos] = video.time.split(":");
+  let timeSegundos = minutos * 60 + segundos; //could devolver esto en vez the time solo
+  return{
+    ...video,
+    timeSegundos
+  }
+})
+.filter(video => video.type === "Flexbox Video")
+.reduce((acc, video)=> acc + video.timeSegundos, 0);
+console.log(total);

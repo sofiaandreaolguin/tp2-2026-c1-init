@@ -1,4 +1,4 @@
-const inventors = [
+const inventors2 = [
   { id: '1f4d2e9a-8c4a-4a5b-9f7c-1b2a3d4e5f01', first: 'Niels', last: 'Bohr', year: 1885 },
   { id: '2a7c3b1e-5d6f-4c9a-8e2d-3f4b5c6d7e02', first: 'Erwin', last: 'Schrödinger', year: 1887 },
   { id: '3b8d4c2f-6e7a-4d1b-9c3e-4a5b6c7d8e03', first: 'Werner', last: 'Heisenberg', year: 1901 },
@@ -20,3 +20,4 @@ const inventors = [
   { id: '9f4b0a2f-2c3e-4b7f-9d4e-0e1f2a3b4c19', first: 'Dennis', last: 'Ritchie', year: 1941 },
   { id: '0a5c1b30-3d4f-4c8a-0e5f-1f2a3b4c5d20', first: 'Linus', last: 'Torvalds', year: 1969 }
 ]
+export default inventors2;
